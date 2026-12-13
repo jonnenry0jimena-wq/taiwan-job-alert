@@ -3,24 +3,24 @@ name: Taiwan Job Alert
 on:
   schedule:
     - cron: "*/15 * * * *"
-  workflow_dis*atch:
+  workflow_dispatch:
 
 jobs:
   run-script:
-    run*-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
-   *  - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-   *  - name: Setup Python
-       uses: actions/setup-python@v5
-        *ith:
-          python-version: "3.*1"
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-      - name: Install dependen*ies
+      - name: Install dependencies
         run: |
-          pip i*stall requests beautifulsoup4
+          pip install requests beautifulsoup4
 
-   *  - name: Run Script
-        run: *
+      - name: Run Script
+        run: |
           python main.py
